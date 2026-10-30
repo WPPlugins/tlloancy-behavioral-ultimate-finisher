@@ -1,0 +1,326 @@
+# Copyright (C) 2026 tlloancy
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: tlloancy Behavioral Ultimate Finisher 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tlloancy-behavioral-ultimate-finisher\n"
+"POT-Creation-Date: 2026-10-28 01:29+0000\n"
+"PO-Revision-Date: 2026-10-28 03:00+0100\n"
+"Last-Translator: tlloancy\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Domain: tlloancy-behavioral-ultimate-finisher\n"
+
+#. Description of the plugin
+#: tlloancy-behavioral-ultimate-finisher.php
+msgid ""
+"Invisible behavioral spam filter for comments and forms. No CAPTCHA, no "
+"cookies, no external service."
+msgstr ""
+"Filtre anti-spam comportemental invisible pour les commentaires et les "
+"formulaires. Sans CAPTCHA, sans cookies, sans service externe."
+
+#. Author of the plugin
+#: tlloancy-behavioral-ultimate-finisher.php
+msgid "tlloancy"
+msgstr "tlloancy"
+
+#: includes/class-tlbuf-frontend.php:76
+msgid "Leave this field empty"
+msgstr "Laissez ce champ vide"
+
+#: includes/class-tlbuf-guard.php:55
+msgid ""
+"Your submission looks automated and was not accepted. Please reload the page"
+" and try again."
+msgstr ""
+"Votre envoi semble automatisé et n’a pas été accepté. Veuillez recharger la "
+"page et réessayer."
+
+#: tlloancy-behavioral-ultimate-finisher.php includes/class-tlbuf-settings.php:109
+msgid "tlloancy Behavioral Ultimate Finisher"
+msgstr "tlloancy Behavioral Ultimate Finisher"
+
+#: includes/class-tlbuf-settings.php:110
+msgid "Behavioral Ultimate Finisher"
+msgstr "Behavioral Ultimate Finisher"
+
+#: includes/class-tlbuf-settings.php:119
+msgid "Settings"
+msgstr "Réglages"
+
+#: includes/class-tlbuf-settings.php:125
+msgid "You are not allowed to do this."
+msgstr "Vous n’avez pas l’autorisation d’effectuer cette action."
+
+#: includes/class-tlbuf-settings.php:161
+msgid "Passed"
+msgstr "Accepté"
+
+#: includes/class-tlbuf-settings.php:162
+msgid "Flagged (observe mode)"
+msgstr "Signalé (mode observation)"
+
+#: includes/class-tlbuf-settings.php:163
+msgid "Marked as spam"
+msgstr "Marqué comme indésirable"
+
+#: includes/class-tlbuf-settings.php:164
+msgid "Rejected"
+msgstr "Rejeté"
+
+#: includes/class-tlbuf-settings.php:170
+msgid "Comment"
+msgstr "Commentaire"
+
+#: includes/class-tlbuf-settings.php:171
+msgid "Registration"
+msgstr "Inscription"
+
+#: includes/class-tlbuf-settings.php:172
+msgid "Login"
+msgstr "Connexion"
+
+#: includes/class-tlbuf-settings.php:173 includes/class-tlbuf-settings.php:291
+msgid "Contact Form 7"
+msgstr "Contact Form 7"
+
+#: includes/class-tlbuf-settings.php:179
+msgid "Honeypot"
+msgstr "Pot de miel"
+
+#: includes/class-tlbuf-settings.php:180
+msgid "No valid token"
+msgstr "Jeton non valide"
+
+#: includes/class-tlbuf-settings.php:181
+msgid "Too fast"
+msgstr "Trop rapide"
+
+#: includes/class-tlbuf-settings.php:182
+msgid "No interaction"
+msgstr "Aucune interaction"
+
+#: includes/class-tlbuf-settings.php:183
+msgid "Automation flag"
+msgstr "Indicateur d’automatisation"
+
+#: includes/class-tlbuf-settings.php:184
+msgid "Headless window"
+msgstr "Fenêtre sans interface"
+
+#: includes/class-tlbuf-settings.php:185
+msgid "Synthetic events"
+msgstr "Événements synthétiques"
+
+#: includes/class-tlbuf-settings.php:206
+msgid "Last 30 days"
+msgstr "30 derniers jours"
+
+#: includes/class-tlbuf-settings.php:219
+msgid "Recent submissions"
+msgstr "Envois récents"
+
+#: includes/class-tlbuf-settings.php:221
+msgid "Nothing logged yet."
+msgstr "Rien n’a encore été enregistré."
+
+#: includes/class-tlbuf-settings.php:225
+msgid "Time"
+msgstr "Heure"
+
+#: includes/class-tlbuf-settings.php:225
+msgid "Form"
+msgstr "Formulaire"
+
+#: includes/class-tlbuf-settings.php:225
+msgid "Score"
+msgstr "Score"
+
+#: includes/class-tlbuf-settings.php:225
+msgid "Decision"
+msgstr "Décision"
+
+#: includes/class-tlbuf-settings.php:225
+msgid "Signals"
+msgstr "Signaux"
+
+#: includes/class-tlbuf-settings.php:225
+msgid "Behavior"
+msgstr "Comportement"
+
+#: includes/class-tlbuf-settings.php:248
+msgid "Clear log"
+msgstr "Vider le journal"
+
+#: includes/class-tlbuf-settings.php:257
+msgid "Observe only: log scores, never block (useful to calibrate)"
+msgstr ""
+"Observation seule : enregistre les scores, ne bloque jamais (utile pour "
+"calibrer)"
+
+#: includes/class-tlbuf-settings.php:258
+msgid "Mark comments as spam, reject other forms"
+msgstr ""
+"Marquer les commentaires comme indésirables, rejeter les autres formulaires"
+
+#: includes/class-tlbuf-settings.php:259
+msgid "Reject every flagged submission"
+msgstr "Rejeter tous les envois signalés"
+
+#: includes/class-tlbuf-settings.php:266
+msgid "Log cleared."
+msgstr "Journal vidé."
+
+#: includes/class-tlbuf-settings.php:275
+msgid "Mode"
+msgstr "Mode"
+
+#: includes/class-tlbuf-settings.php:286
+msgid "Protected forms"
+msgstr "Formulaires protégés"
+
+#: includes/class-tlbuf-settings.php:289
+msgid "Comments (including WooCommerce reviews)"
+msgstr "Commentaires (y compris les avis WooCommerce)"
+
+#: includes/class-tlbuf-settings.php:290
+msgid "User registration (WordPress and WooCommerce)"
+msgstr "Inscription des utilisateurs (WordPress et WooCommerce)"
+
+#: includes/class-tlbuf-settings.php:292
+msgid "Login (off by default: password managers can submit very fast)"
+msgstr ""
+"Connexion (désactivée par défaut : les gestionnaires de mots de passe "
+"peuvent envoyer très vite)"
+
+#: includes/class-tlbuf-settings.php:297
+msgid "Flag at score"
+msgstr "Signaler à partir du score"
+
+#: includes/class-tlbuf-settings.php:297
+msgid ""
+"A submission is flagged when its total score reaches this value (maximum "
+"100)."
+msgstr ""
+"Un envoi est signalé lorsque son score total atteint cette valeur "
+"(maximum 100)."
+
+#: includes/class-tlbuf-settings.php:298
+msgid "Minimum fill time (seconds)"
+msgstr "Durée minimale de remplissage (secondes)"
+
+#: includes/class-tlbuf-settings.php:298
+msgid ""
+"Submissions sent faster than this after the form was loaded get the \"fast\""
+" score."
+msgstr ""
+"Les envois effectués plus vite que cette durée après le chargement du "
+"formulaire reçoivent le score « rapide »."
+
+#: includes/class-tlbuf-settings.php:299
+msgid "Score: honeypot filled"
+msgstr "Score : pot de miel rempli"
+
+#: includes/class-tlbuf-settings.php:300
+msgid "Score: no valid token"
+msgstr "Score : jeton non valide"
+
+#: includes/class-tlbuf-settings.php:300
+msgid ""
+"Direct POST without JavaScript, or a forged or expired token. Below the "
+"threshold, visitors without JavaScript pass but raw bots that skip the "
+"honeypot also pass. Once your log shows that real visitors always have a "
+"token, set this to the threshold value to reject raw bots."
+msgstr ""
+"POST direct sans JavaScript, ou jeton falsifié ou expiré. En dessous du "
+"seuil, les visiteurs sans JavaScript passent, mais les robots bruts qui "
+"ignorent le pot de miel passent aussi. Quand votre journal montre que les "
+"vrais visiteurs ont toujours un jeton, réglez ce score sur la valeur du "
+"seuil pour rejeter les robots bruts."
+
+#: includes/class-tlbuf-settings.php:301
+msgid "Score: submitted too fast"
+msgstr "Score : envoi trop rapide"
+
+#: includes/class-tlbuf-settings.php:302
+msgid "Score: no human interaction"
+msgstr "Score : aucune interaction humaine"
+
+#: includes/class-tlbuf-settings.php:302
+msgid ""
+"No mouse, keyboard, touch, scroll or focus event before the submission."
+msgstr ""
+"Aucun événement de souris, de clavier, tactile, de défilement ou de focus "
+"avant l’envoi."
+
+#: includes/class-tlbuf-settings.php:303
+msgid "Score: automation flag"
+msgstr "Score : indicateur d’automatisation"
+
+#: includes/class-tlbuf-settings.php:303
+msgid ""
+"The browser reports navigator.webdriver. Easy to hide, so never rely on it "
+"alone."
+msgstr ""
+"Le navigateur signale navigator.webdriver. Facile à masquer : ne vous y fiez"
+" jamais seul."
+
+#: includes/class-tlbuf-settings.php:304
+msgid "Score: headless window"
+msgstr "Score : fenêtre sans interface"
+
+#: includes/class-tlbuf-settings.php:304
+msgid ""
+"The browser window reports a size of 0 x 0, typical of headless browsers. "
+"Some embedded browsers do the same, so keep it below the threshold."
+msgstr ""
+"La fenêtre du navigateur indique une taille de 0 × 0, typique des "
+"navigateurs sans interface. Certains navigateurs intégrés font de même : "
+"gardez ce score sous le seuil."
+
+#: includes/class-tlbuf-settings.php:305
+msgid "Score: synthetic events"
+msgstr "Score : événements synthétiques"
+
+#: includes/class-tlbuf-settings.php:305
+msgid ""
+"Ten or more keystrokes or clicks fired by a script instead of the browser, "
+"which is how simple bots simulate typing. Password managers only fire a few."
+msgstr ""
+"Dix frappes ou clics, ou plus, déclenchés par un script plutôt que par le "
+"navigateur, ce qui est la façon dont les robots simples simulent la saisie. "
+"Les gestionnaires de mots de passe n’en déclenchent que quelques-uns."
+
+#: includes/class-tlbuf-settings.php:308
+msgid "Log"
+msgstr "Journal"
+
+#: includes/class-tlbuf-settings.php:309
+msgid "Keep a log of scores (no IP address, no personal data)"
+msgstr ""
+"Conserver un journal des scores (aucune adresse IP, aucune donnée "
+"personnelle)"
+
+#: includes/class-tlbuf-settings.php:311
+msgid "Keep log for (days)"
+msgstr "Durée de conservation du journal (jours)"
+
+#: includes/class-tlbuf-settings.php:318
+msgid "Using it with another anti-spam plugin"
+msgstr "Utilisation avec une autre extension anti-spam"
+
+#. translators: 1: PHP function call, 2: filter name.
+#: includes/class-tlbuf-settings.php:323
+#, php-format
+msgid ""
+"From your own code, call %1$s to get the score, the signals and the flagged "
+"status of the current submission. To adjust the score, use the %2$s filter."
+msgstr ""
+"Depuis votre propre code, appelez %1$s pour obtenir le score, les signaux et"
+" l’état de signalement de l’envoi en cours. Pour ajuster le score, utilisez "
+"le filtre %2$s."
