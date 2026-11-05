@@ -3,7 +3,7 @@
  * Plugin Name:       tlloancy Behavioral Ultimate Finisher
  * Plugin URI:        https://codeberg.org/tlloancy/tlloancy-behavioral-ultimate-finisher
  * Description:       Invisible behavioral spam filter for comments and forms. No CAPTCHA, no cookies, no external service.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            tlloancy
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'TLBUF_VERSION', '1.0.0' );
+define( 'TLBUF_VERSION', '1.1.0' );
 define( 'TLBUF_DB_VERSION', '2' );
 define( 'TLBUF_FILE', __FILE__ );
 define( 'TLBUF_DIR', plugin_dir_path( __FILE__ ) );

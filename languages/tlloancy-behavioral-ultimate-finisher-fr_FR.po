@@ -41,7 +41,8 @@ msgstr ""
 "Votre envoi semble automatisé et n’a pas été accepté. Veuillez recharger la "
 "page et réessayer."
 
-#: tlloancy-behavioral-ultimate-finisher.php includes/class-tlbuf-settings.php:109
+#: tlloancy-behavioral-ultimate-finisher.php
+#: includes/class-tlbuf-settings.php:109
 msgid "tlloancy Behavioral Ultimate Finisher"
 msgstr "tlloancy Behavioral Ultimate Finisher"
 
@@ -232,16 +233,13 @@ msgstr "Score : jeton non valide"
 
 #: includes/class-tlbuf-settings.php:300
 msgid ""
-"Direct POST without JavaScript, or a forged or expired token. Below the "
-"threshold, visitors without JavaScript pass but raw bots that skip the "
-"honeypot also pass. Once your log shows that real visitors always have a "
-"token, set this to the threshold value to reject raw bots."
+"Direct POST without JavaScript, or a forged or expired token. On its own it "
+"stays below the threshold, so a visitor whose token request was blocked but "
+"whose script ran still passes."
 msgstr ""
-"POST direct sans JavaScript, ou jeton falsifié ou expiré. En dessous du "
-"seuil, les visiteurs sans JavaScript passent, mais les robots bruts qui "
-"ignorent le pot de miel passent aussi. Quand votre journal montre que les "
-"vrais visiteurs ont toujours un jeton, réglez ce score sur la valeur du "
-"seuil pour rejeter les robots bruts."
+"POST direct sans JavaScript, ou jeton falsifié ou expiré. Seul, il reste "
+"sous le seuil : un visiteur dont la requête de jeton a été bloquée mais dont"
+" le script s’est exécuté passe quand même."
 
 #: includes/class-tlbuf-settings.php:301
 msgid "Score: submitted too fast"
@@ -324,3 +322,64 @@ msgstr ""
 "Depuis votre propre code, appelez %1$s pour obtenir le score, les signaux et"
 " l’état de signalement de l’envoi en cours. Pour ajuster le score, utilisez "
 "le filtre %2$s."
+
+#: includes/class-tlbuf-settings.php:183
+msgid "No counters"
+msgstr "Aucun compteur"
+
+#: includes/class-tlbuf-settings.php:304
+msgid "Score: no behavior counters"
+msgstr "Score : aucun compteur de comportement"
+
+#: includes/class-tlbuf-settings.php:304
+msgid ""
+"No behavior counters at all: the script did not run, or the form was posted "
+"directly. Together with a missing token it reaches the default threshold, so"
+" raw bots are rejected. Visitors with JavaScript disabled are rejected too: "
+"lower this score if your audience needs it."
+msgstr ""
+"Aucun compteur de comportement : le script ne s’est pas exécuté, ou le "
+"formulaire a été envoyé directement. Avec un jeton absent, ce score atteint "
+"le seuil par défaut, donc les robots bruts sont rejetés. Les visiteurs dont "
+"JavaScript est désactivé sont rejetés aussi : baissez ce score si votre "
+"public l’exige."
+
+#: includes/class-tlbuf-settings.php:150
+msgid "Signal weights"
+msgstr "Poids des signaux"
+
+#: includes/class-tlbuf-settings.php:150
+msgid ""
+"Each axis is one signal. The ring around the helmet blends their colors, and"
+" the helmet frowns as the filter gets stricter."
+msgstr ""
+"Chaque axe est un signal. L’anneau autour du casque mélange leurs couleurs, "
+"et le casque fronce les sourcils à mesure que le filtre se durcit."
+
+#: includes/class-tlbuf-settings.php:150
+msgid "Strictness"
+msgstr "Sévérité"
+
+#: includes/class-tlbuf-settings.php:150
+#, php-format
+msgid "%s of single signals and pairs of signals reach the flag score."
+msgstr ""
+"%s des signaux seuls et des paires de signaux atteignent le score de "
+"signalement."
+
+#: includes/class-tlbuf-settings.php:150
+msgid "%s%%"
+msgstr "%s %%"
+
+#: includes/class-tlbuf-settings.php:150
+msgid "Observe mode: nothing is blocked."
+msgstr "Mode observation : rien n’est bloqué."
+
+#: includes/class-tlbuf-settings.php:150
+#, php-format
+msgid "Flag at %d"
+msgstr "Signalement à %d"
+
+#: includes/class-tlbuf-settings.php:150
+msgid "Radar chart of the score of each signal."
+msgstr "Diagramme radar du score de chaque signal."

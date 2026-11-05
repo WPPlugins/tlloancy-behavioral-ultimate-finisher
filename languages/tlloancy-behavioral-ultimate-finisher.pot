@@ -5,17 +5,19 @@ msgstr ""
 "Project-Id-Version: tlloancy Behavioral Ultimate Finisher 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tlloancy-behavioral-ultimate-finisher\n"
 "POT-Creation-Date: 2026-10-28 01:29+0000\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "X-Domain: tlloancy-behavioral-ultimate-finisher\n"
 
 #. Description of the plugin
 #: tlloancy-behavioral-ultimate-finisher.php
-msgid "Invisible behavioral spam filter for comments and forms. No CAPTCHA, no cookies, no external service."
+msgid ""
+"Invisible behavioral spam filter for comments and forms. No CAPTCHA, no "
+"cookies, no external service."
 msgstr ""
 
 #. Author of the plugin
@@ -28,10 +30,13 @@ msgid "Leave this field empty"
 msgstr ""
 
 #: includes/class-tlbuf-guard.php:55
-msgid "Your submission looks automated and was not accepted. Please reload the page and try again."
+msgid ""
+"Your submission looks automated and was not accepted. Please reload the page"
+" and try again."
 msgstr ""
 
-#: tlloancy-behavioral-ultimate-finisher.php includes/class-tlbuf-settings.php:109
+#: tlloancy-behavioral-ultimate-finisher.php
+#: includes/class-tlbuf-settings.php:109
 msgid "tlloancy Behavioral Ultimate Finisher"
 msgstr ""
 
@@ -188,7 +193,9 @@ msgid "Flag at score"
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:297
-msgid "A submission is flagged when its total score reaches this value (maximum 100)."
+msgid ""
+"A submission is flagged when its total score reaches this value (maximum "
+"100)."
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:298
@@ -196,7 +203,9 @@ msgid "Minimum fill time (seconds)"
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:298
-msgid "Submissions sent faster than this after the form was loaded get the \"fast\" score."
+msgid ""
+"Submissions sent faster than this after the form was loaded get the \"fast\""
+" score."
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:299
@@ -208,7 +217,10 @@ msgid "Score: no valid token"
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:300
-msgid "Direct POST without JavaScript, or a forged or expired token. Below the threshold, visitors without JavaScript pass but raw bots that skip the honeypot also pass. Once your log shows that real visitors always have a token, set this to the threshold value to reject raw bots."
+msgid ""
+"Direct POST without JavaScript, or a forged or expired token. On its own it "
+"stays below the threshold, so a visitor whose token request was blocked but "
+"whose script ran still passes."
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:301
@@ -220,7 +232,8 @@ msgid "Score: no human interaction"
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:302
-msgid "No mouse, keyboard, touch, scroll or focus event before the submission."
+msgid ""
+"No mouse, keyboard, touch, scroll or focus event before the submission."
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:303
@@ -228,7 +241,9 @@ msgid "Score: automation flag"
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:303
-msgid "The browser reports navigator.webdriver. Easy to hide, so never rely on it alone."
+msgid ""
+"The browser reports navigator.webdriver. Easy to hide, so never rely on it "
+"alone."
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:304
@@ -236,7 +251,9 @@ msgid "Score: headless window"
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:304
-msgid "The browser window reports a size of 0 x 0, typical of headless browsers. Some embedded browsers do the same, so keep it below the threshold."
+msgid ""
+"The browser window reports a size of 0 x 0, typical of headless browsers. "
+"Some embedded browsers do the same, so keep it below the threshold."
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:305
@@ -244,7 +261,9 @@ msgid "Score: synthetic events"
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:305
-msgid "Ten or more keystrokes or clicks fired by a script instead of the browser, which is how simple bots simulate typing. Password managers only fire a few."
+msgid ""
+"Ten or more keystrokes or clicks fired by a script instead of the browser, "
+"which is how simple bots simulate typing. Password managers only fire a few."
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:308
@@ -266,5 +285,60 @@ msgstr ""
 #. translators: 1: PHP function call, 2: filter name.
 #: includes/class-tlbuf-settings.php:323
 #, php-format
-msgid "From your own code, call %1$s to get the score, the signals and the flagged status of the current submission. To adjust the score, use the %2$s filter."
+msgid ""
+"From your own code, call %1$s to get the score, the signals and the flagged "
+"status of the current submission. To adjust the score, use the %2$s filter."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:183
+msgid "No counters"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:304
+msgid "Score: no behavior counters"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:304
+msgid ""
+"No behavior counters at all: the script did not run, or the form was posted "
+"directly. Together with a missing token it reaches the default threshold, so"
+" raw bots are rejected. Visitors with JavaScript disabled are rejected too: "
+"lower this score if your audience needs it."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:150
+msgid "Signal weights"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:150
+msgid ""
+"Each axis is one signal. The ring around the helmet blends their colors, and"
+" the helmet frowns as the filter gets stricter."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:150
+msgid "Strictness"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:150
+#, php-format
+msgid "%s of single signals and pairs of signals reach the flag score."
+msgstr ""
+
+#. Percentage sign after a number. Keep %s and %%.
+#: includes/class-tlbuf-settings.php:150
+msgid "%s%%"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:150
+msgid "Observe mode: nothing is blocked."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:150
+#, php-format
+msgid "Flag at %d"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:150
+msgid "Radar chart of the score of each signal."
 msgstr ""

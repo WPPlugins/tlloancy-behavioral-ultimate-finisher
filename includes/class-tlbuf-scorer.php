@@ -91,7 +91,9 @@ class TLBUF_Scorer {
 		}
 
 		if ( null === $stats ) {
-			// A valid token comes from the tracker, so counters must come with it. No token and no counters: no JavaScript, already covered above.
+			// No counters at all: the script did not run, or the form was posted directly. With no token as well, the two scores add up to the default threshold.
+			$signals['no_counters'] = (int) TLBUF_Settings::get( 'w_no_counters' );
+			// A valid token comes from the tracker, so counters must come with it. No token and no counters: no JavaScript, no interaction score on top.
 			if ( false !== $ts ) {
 				$signals['no_interaction'] = (int) TLBUF_Settings::get( 'w_no_interaction' );
 			}

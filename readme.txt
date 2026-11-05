@@ -4,7 +4,7 @@ Tags: anti-spam, spam, honeypot, bot-protection, comments
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,7 @@ It uses standard WordPress hooks and its own field names, so it is designed to s
 **What it catches**
 
 * Bots that run JavaScript but do not behave like a person: submitting within a fraction of a second, no mouse, keyboard, touch or scroll, scripted keystrokes, headless-browser windows.
-* Raw bots that post straight to the form without a browser: by default through the honeypot, and through the missing or forged token once you raise the "no valid token" score (see the FAQ).
+* Raw bots that post straight to the form without a browser, through the honeypot or through the missing token and missing counters added together.
 
 **What it does not catch**
 
@@ -33,6 +33,7 @@ Bots that drive a real browser with genuine input events, and human spammers, ca
 
 * Honeypot field filled in
 * No valid token (direct POST without a browser, forged or expired token)
+* No behavior counters at all (the script did not run, or the form was posted directly)
 * Form submitted faster than a minimum fill time
 * No human interaction before the submission (mouse, keyboard, touch, scroll, focus)
 * Browser reports automation (`navigator.webdriver`)
@@ -40,6 +41,10 @@ Bots that drive a real browser with genuine input events, and human spammers, ca
 * Many keystrokes or clicks fired by a script instead of the browser (simulated typing)
 
 Scores add up. A submission is flagged when its total reaches your threshold, so one weak signal never blocks a real visitor on its own.
+
+**Signal radar**
+
+The settings page draws the weight of each signal on a radar chart, with the flag threshold as a dashed ring. It updates as you edit the scores. The helmet in the middle shows how strict your settings are: it glows teal when the filter is calm and turns amber, then red, as it gets stricter, while the crest on its forehead lowers its arms from a Y to a cross.
 
 **Three modes**
 
@@ -77,7 +82,7 @@ No, it is meant to work next to it. A content-based plugin judges what was sent,
 
 = Will it block real visitors? =
 
-Not on a single signal. By default a visitor with JavaScript disabled only gets the "no valid token" score, which is below the threshold. The trade-off is that raw bots that never fill the honeypot also pass at that setting. Check in the log (observe mode) that your real visitors always have a token, then raise the "no valid token" score to the threshold value to reject raw bots.
+Not on a single signal. A visitor whose script ran but whose token request was blocked (REST API closed, for example) only gets the "no valid token" score and passes. A visitor with JavaScript disabled has neither token nor counters, so by default the two scores add up to the threshold and the submission is rejected. If your audience includes people without JavaScript, lower the "no behavior counters" score, or use observe mode and check the log first.
 
 = The login form is off by default. Why? =
 
@@ -97,11 +102,16 @@ No.
 
 == Screenshots ==
 
-1. Choose a mode (reject, mark as spam, observe) and the forms to protect.
+1. The settings page: a radar of the signal weights, with a helmet that frowns as the filter gets stricter, then the mode and the forms to protect.
 2. Every signal has its own editable score.
 3. The score log lists each submission with its signals and event counters (demo traffic).
+4. The helmet reacts to your settings: teal with its crest raised when calm, amber with the crest lowered, red with the crest flat like a cross when strict.
 
 == Changelog ==
+
+= 1.1.0 =
+* New: a "no behavior counters" score. Added to a missing token, it reaches the default threshold, so a direct post is rejected. Visitors without JavaScript are rejected too: lower this score if they must pass.
+* New: a signal radar on the settings page. The helmet shows how strict the filter is.
 
 = 1.0.0 =
 * First release.

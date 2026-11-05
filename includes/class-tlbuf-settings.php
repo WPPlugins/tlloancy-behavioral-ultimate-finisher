@@ -19,8 +19,16 @@ class TLBUF_Settings {
 	 */
 	private static $cache = null;
 
+	/**
+	 * Hook suffix of the settings page, set when the menu is registered.
+	 *
+	 * @var string
+	 */
+	private static $hook = '';
+
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_admin' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
 		add_action( 'admin_post_tlbuf_clear_log', array( __CLASS__, 'handle_clear_log' ) );
 		add_action( 'update_option_' . self::OPTION, array( __CLASS__, 'reset_cache' ) );
@@ -34,6 +42,7 @@ class TLBUF_Settings {
 			'min_seconds'      => 3,
 			'w_honeypot'       => 100,
 			'w_no_token'       => 50,
+			'w_no_counters'    => 20,
 			'w_fast'           => 60,
 			'w_no_interaction' => 40,
 			'w_webdriver'      => 30,
@@ -73,6 +82,7 @@ class TLBUF_Settings {
 			'min_seconds'      => array( 1, 60 ),
 			'w_honeypot'       => array( 0, 100 ),
 			'w_no_token'       => array( 0, 100 ),
+			'w_no_counters'    => array( 0, 100 ),
 			'w_fast'           => array( 0, 100 ),
 			'w_no_interaction' => array( 0, 100 ),
 			'w_webdriver'      => array( 0, 100 ),
@@ -105,12 +115,53 @@ class TLBUF_Settings {
 	}
 
 	public static function add_menu() {
-		add_options_page(
+		self::$hook = add_options_page(
 			__( 'tlloancy Behavioral Ultimate Finisher', 'tlloancy-behavioral-ultimate-finisher' ),
 			__( 'Behavioral Ultimate Finisher', 'tlloancy-behavioral-ultimate-finisher' ),
 			'manage_options',
 			self::PAGE,
 			array( __CLASS__, 'render_page' )
+		);
+	}
+
+	/**
+	 * Radar chart on the settings page: styles, script and translated strings.
+	 *
+	 * @param string $hook Current admin page hook.
+	 */
+	public static function enqueue_admin( $hook ) {
+		if ( '' === self::$hook || self::$hook !== $hook ) {
+			return;
+		}
+
+		wp_enqueue_style( 'tlbuf-admin', TLBUF_URL . 'assets/css/tlbuf-admin.css', array(), TLBUF_VERSION );
+		wp_enqueue_script( 'tlbuf-admin', TLBUF_URL . 'assets/js/tlbuf-admin.js', array(), TLBUF_VERSION, true );
+
+		$signals = array();
+		foreach ( self::signal_labels() as $key => $label ) {
+			$signals[] = array(
+				'key'   => $key,
+				'label' => $label,
+			);
+		}
+
+		wp_localize_script(
+			'tlbuf-admin',
+			'tlbufRadar',
+			array(
+				'option'  => self::OPTION,
+				'signals' => $signals,
+				'i18n'    => array(
+					'title'      => __( 'Signal weights', 'tlloancy-behavioral-ultimate-finisher' ),
+					'hint'       => __( 'Each axis is one signal. The ring around the helmet blends their colors, and the helmet frowns as the filter gets stricter.', 'tlloancy-behavioral-ultimate-finisher' ),
+					'strictness' => __( 'Strictness', 'tlloancy-behavioral-ultimate-finisher' ),
+					'detail'     => __( '%s of single signals and pairs of signals reach the flag score.', 'tlloancy-behavioral-ultimate-finisher' ),
+					'percent'    => __( '%s%%', 'tlloancy-behavioral-ultimate-finisher' ),
+					'observe'    => __( 'Observe mode: nothing is blocked.', 'tlloancy-behavioral-ultimate-finisher' ),
+					'flag'       => __( 'Flag at %d', 'tlloancy-behavioral-ultimate-finisher' ),
+					'alt'        => __( 'Radar chart of the score of each signal.', 'tlloancy-behavioral-ultimate-finisher' ),
+				),
+			)
 		);
 	}
 
@@ -178,6 +229,7 @@ class TLBUF_Settings {
 		return array(
 			'honeypot'       => __( 'Honeypot', 'tlloancy-behavioral-ultimate-finisher' ),
 			'no_token'       => __( 'No valid token', 'tlloancy-behavioral-ultimate-finisher' ),
+			'no_counters'    => __( 'No counters', 'tlloancy-behavioral-ultimate-finisher' ),
 			'fast'           => __( 'Too fast', 'tlloancy-behavioral-ultimate-finisher' ),
 			'no_interaction' => __( 'No interaction', 'tlloancy-behavioral-ultimate-finisher' ),
 			'webdriver'      => __( 'Automation flag', 'tlloancy-behavioral-ultimate-finisher' ),
@@ -268,6 +320,8 @@ class TLBUF_Settings {
 
 			<?php self::render_stats(); ?>
 
+			<div id="tlbuf-radar" class="tlbuf-radar"></div>
+
 			<form method="post" action="options.php">
 				<?php settings_fields( 'tlbuf_group' ); ?>
 				<table class="form-table" role="presentation">
@@ -297,7 +351,8 @@ class TLBUF_Settings {
 					self::number_row( 'threshold', __( 'Flag at score', 'tlloancy-behavioral-ultimate-finisher' ), 1, 100, __( 'A submission is flagged when its total score reaches this value (maximum 100).', 'tlloancy-behavioral-ultimate-finisher' ) );
 					self::number_row( 'min_seconds', __( 'Minimum fill time (seconds)', 'tlloancy-behavioral-ultimate-finisher' ), 1, 60, __( 'Submissions sent faster than this after the form was loaded get the "fast" score.', 'tlloancy-behavioral-ultimate-finisher' ) );
 					self::number_row( 'w_honeypot', __( 'Score: honeypot filled', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100 );
-					self::number_row( 'w_no_token', __( 'Score: no valid token', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100, __( 'Direct POST without JavaScript, or a forged or expired token. Below the threshold, visitors without JavaScript pass but raw bots that skip the honeypot also pass. Once your log shows that real visitors always have a token, set this to the threshold value to reject raw bots.', 'tlloancy-behavioral-ultimate-finisher' ) );
+					self::number_row( 'w_no_token', __( 'Score: no valid token', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100, __( 'Direct POST without JavaScript, or a forged or expired token. On its own it stays below the threshold, so a visitor whose token request was blocked but whose script ran still passes.', 'tlloancy-behavioral-ultimate-finisher' ) );
+					self::number_row( 'w_no_counters', __( 'Score: no behavior counters', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100, __( 'No behavior counters at all: the script did not run, or the form was posted directly. Together with a missing token it reaches the default threshold, so raw bots are rejected. Visitors with JavaScript disabled are rejected too: lower this score if your audience needs it.', 'tlloancy-behavioral-ultimate-finisher' ) );
 					self::number_row( 'w_fast', __( 'Score: submitted too fast', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100 );
 					self::number_row( 'w_no_interaction', __( 'Score: no human interaction', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100, __( 'No mouse, keyboard, touch, scroll or focus event before the submission.', 'tlloancy-behavioral-ultimate-finisher' ) );
 					self::number_row( 'w_webdriver', __( 'Score: automation flag', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100, __( 'The browser reports navigator.webdriver. Easy to hide, so never rely on it alone.', 'tlloancy-behavioral-ultimate-finisher' ) );
