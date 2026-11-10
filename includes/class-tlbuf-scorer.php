@@ -41,6 +41,24 @@ class TLBUF_Scorer {
 	}
 
 	/**
+	 * Count the uses of a token. True once it was used more often than a real visitor would.
+	 *
+	 * A transient holds only a counter keyed by a hash of the token, nothing else.
+	 */
+	private static function token_reused( $token ) {
+		$key  = 'tlbuf_t_' . substr( md5( $token ), 0, 20 );
+		$uses = (int) get_transient( $key ) + 1;
+		set_transient( $key, $uses, DAY_IN_SECONDS );
+
+		/**
+		 * Filter how many submissions may share one token before it counts as replayed.
+		 *
+		 * @param int $max Default 5.
+		 */
+		return $uses > (int) apply_filters( 'tlbuf_replay_max', 5 );
+	}
+
+	/**
 	 * Parse the counters sent by the tracker, e.g. "m12.k30.t0.s2.f3.u0.w0.h0.e85".
 	 * Counters of browser-made events: mouse, keys, touch, scroll, focus. "u" counts events fired by scripts. Flags: webdriver, headless window.
 	 * "e" is the elapsed time since page load in tenths of a second.
@@ -62,7 +80,7 @@ class TLBUF_Scorer {
 	 * Score the current request.
 	 *
 	 * @param string $context Form label used in the log.
-	 * @return array { score: int, signals: array<string,int>, flagged: bool }
+	 * @return array { score: int (0-100), total: int, signals: array<string,int>, flagged: bool }
 	 */
 	public static function evaluate( $context = 'custom' ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- public forms, heuristic check only.
@@ -113,8 +131,14 @@ class TLBUF_Scorer {
 			}
 		}
 
+		// A valid token reused many times: a bot that fetched one token and replays it.
+		if ( false !== $ts && self::token_reused( $token ) ) {
+			$signals['replay'] = (int) TLBUF_Settings::get( 'w_replay' );
+		}
+
 		$signals = array_filter( $signals );
-		$score   = min( 100, array_sum( $signals ) );
+		$total   = (int) array_sum( $signals );
+		$score   = min( 100, $total );
 
 		/**
 		 * Filter the behavior score (0-100) of a submission.
@@ -123,13 +147,15 @@ class TLBUF_Scorer {
 		 * @param string $context Form label.
 		 * @param array  $signals Triggered signals and their weights.
 		 */
-		$score = (int) apply_filters( 'tlbuf_behavior_score', $score, $context, $signals );
-		$score = max( 0, min( 100, $score ) );
+		$filtered = (int) apply_filters( 'tlbuf_behavior_score', $score, $context, $signals );
+		$filtered = max( 0, min( 100, $filtered ) );
 
 		return array(
-			'score'   => $score,
-			'signals' => $signals,
-			'flagged' => $score >= (int) TLBUF_Settings::get( 'threshold' ),
+			'score'    => $filtered,
+			// Real sum of the signals, shown in the log. Only differs from the score when it went over 100 and no filter changed it.
+			'total'    => $filtered === $score ? $total : $filtered,
+			'signals'  => $signals,
+			'flagged'  => $filtered >= (int) TLBUF_Settings::get( 'threshold' ),
 			'behavior' => null !== $stats ? $raw : '',
 		);
 	}

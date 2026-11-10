@@ -20,6 +20,8 @@ class TLBUF_Frontend {
 		add_action( 'woocommerce_register_form', array( __CLASS__, 'register_fields' ) );
 		add_action( 'login_form', array( __CLASS__, 'login_fields' ) );
 		add_action( 'woocommerce_login_form', array( __CLASS__, 'login_fields' ) );
+		add_action( 'lostpassword_form', array( __CLASS__, 'lostpassword_fields' ) );
+		add_action( 'woocommerce_lostpassword_form', array( __CLASS__, 'lostpassword_fields' ) );
 		add_filter( 'wpcf7_form_elements', array( __CLASS__, 'cf7_elements' ) );
 	}
 
@@ -42,7 +44,7 @@ class TLBUF_Frontend {
 	}
 
 	public static function enqueue() {
-		$active = TLBUF_Settings::get( 'ctx_comments' ) || TLBUF_Settings::get( 'ctx_register' ) || TLBUF_Settings::get( 'ctx_login' ) || TLBUF_Settings::get( 'ctx_cf7' );
+		$active = TLBUF_Settings::get( 'ctx_comments' ) || TLBUF_Settings::get( 'ctx_register' ) || TLBUF_Settings::get( 'ctx_login' ) || TLBUF_Settings::get( 'ctx_lostpassword' ) || TLBUF_Settings::get( 'ctx_cf7' );
 
 		/**
 		 * Filter whether the tracker script is loaded on the current page.
@@ -92,6 +94,12 @@ class TLBUF_Frontend {
 
 	public static function login_fields() {
 		if ( TLBUF_Settings::get( 'ctx_login' ) ) {
+			self::fields();
+		}
+	}
+
+	public static function lostpassword_fields() {
+		if ( TLBUF_Settings::get( 'ctx_lostpassword' ) ) {
 			self::fields();
 		}
 	}

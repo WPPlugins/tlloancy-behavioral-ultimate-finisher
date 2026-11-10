@@ -8,7 +8,7 @@
 		return;
 	}
 
-	var HUES = [ '#f59e0b', '#a78bfa', '#f472b6', '#f87171', '#60a5fa', '#34d399', '#22d3ee', '#fb923c' ];
+	var HUES = [ '#f59e0b', '#a78bfa', '#f472b6', '#f87171', '#60a5fa', '#34d399', '#22d3ee', '#fb923c', '#c084fc' ];
 	var N = cfg.signals.length;
 	var CX = 300, CY = 235, R0 = 40, R = 150;
 

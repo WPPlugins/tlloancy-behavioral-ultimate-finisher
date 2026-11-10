@@ -4,7 +4,7 @@ Tags: anti-spam, spam, honeypot, bot-protection, comments
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,8 +39,9 @@ Bots that drive a real browser with genuine input events, and human spammers, ca
 * Browser reports automation (`navigator.webdriver`)
 * Browser window reports a size of 0 x 0, typical of headless browsers
 * Many keystrokes or clicks fired by a script instead of the browser (simulated typing)
+* The same token reused by many submissions (a bot replaying one token)
 
-Scores add up. A submission is flagged when its total reaches your threshold, so one weak signal never blocks a real visitor on its own.
+Scores add up. A submission is flagged when its total reaches your threshold, so one weak signal never blocks a real visitor on its own. The log shows the real sum of the scores, even above 100.
 
 **Signal radar**
 
@@ -57,15 +58,22 @@ The settings page draws the weight of each signal on a radar chart, with the fla
 * WordPress comments (including WooCommerce reviews)
 * User registration (WordPress and WooCommerce)
 * Contact Form 7
-* Login (optional, off by default)
+* Login
+* Lost password (a separate page: ticking Login does not cover it)
 
 **For developers**
 
-`$result = tlbuf_evaluate( 'my-plugin' );` returns `score`, `signals` and `flagged` for the current submission. Use the `tlbuf_behavior_score` filter to adjust the score.
+`$result = tlbuf_evaluate( 'my-plugin' );` returns `score` (0-100), `total` (real sum), `signals` and `flagged` for the current submission. Use the `tlbuf_behavior_score` filter to adjust the score.
 
 **Privacy**
 
-No cookies, no IP address stored, no data sent to any third-party service. The optional log only keeps the date, form type, score, decision, triggered signals and a short line of event counters (numbers only, never what was typed), and is purged automatically.
+No cookies, no IP address stored, no data sent to any third-party service. The log only keeps the date, form type, score, decision, triggered signals and a short line of event counters (numbers only), and is purged automatically. The score and signals of an accepted comment or new user are also kept as comment and user metadata, so you can see why a message got through.
+
+The **content log** is off by default. When you enable it, the text of flagged or rejected comments (name, URL and message, never the e-mail address or IP) and Contact Form 7 messages is also kept, cut short, for the retention period you set. This is personal data: mention it in your privacy policy. A suggested text is added to Settings > Privacy. Login, lost password and registration are never kept, nor any field that looks like a password, card or token.
+
+**Locked out?**
+
+Add `define( 'TLBUF_DISABLED', true );` to `wp-config.php` to turn off every check and the tracker. Remove it once you have fixed the settings.
 
 == Installation ==
 
@@ -84,9 +92,9 @@ No, it is meant to work next to it. A content-based plugin judges what was sent,
 
 Not on a single signal. A visitor whose script ran but whose token request was blocked (REST API closed, for example) only gets the "no valid token" score and passes. A visitor with JavaScript disabled has neither token nor counters, so by default the two scores add up to the threshold and the submission is rejected. If your audience includes people without JavaScript, lower the "no behavior counters" score, or use observe mode and check the log first.
 
-= The login form is off by default. Why? =
+= Is the login form protected? =
 
-Password managers can fill and submit a login form within a second or two, which looks like a bot. Enable it only if you need it, and check the log first.
+Yes on new installs, together with the lost password form. Sites that update keep their current login setting, and the lost password form stays off for them until they tick it. Password managers that fill and submit a login form within a second or two can look like a bot, so check the log, and keep the `TLBUF_DISABLED` switch in mind in case an administrator is locked out.
 
 = Does it work with page caching? =
 
@@ -108,6 +116,18 @@ No.
 4. The helmet reacts to your settings: teal with its crest raised when calm, amber with the crest lowered, red with the crest flat like a cross when strict.
 
 == Changelog ==
+
+= 1.2.0 =
+* New: lost password form protection (separate setting).
+* New: login and lost password are protected by default on new installs. Existing sites keep their settings.
+* New: the log shows the real total score instead of capping it at 100.
+* New: "token replayed" signal, for a token reused by more than 5 submissions.
+* New: score and signals saved on comments and users, with a Behavior column on the Comments and Users screens.
+* New: optional content log of flagged or rejected comments and Contact Form 7 messages, off by default, with suggested privacy policy text.
+* New: Site Health test for the token endpoint.
+* New: `TLBUF_DISABLED` constant to switch the plugin off from wp-config.php.
+* Changed: the log label "Passed" is now "Passed this filter", since a registration is logged before WordPress creates the account.
+* Updated the French translation.
 
 = 1.1.0 =
 * New: a "no behavior counters" score. Added to a missing token, it reaches the default threshold, so a direct post is rejected. Visitors without JavaScript are rejected too: lower this score if they must pass.

@@ -2,22 +2,20 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: tlloancy Behavioral Ultimate Finisher 1.0.0\n"
+"Project-Id-Version: tlloancy Behavioral Ultimate Finisher 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/tlloancy-behavioral-ultimate-finisher\n"
-"POT-Creation-Date: 2026-10-28 01:29+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"POT-Creation-Date: 2026-11-10 20:12+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "X-Domain: tlloancy-behavioral-ultimate-finisher\n"
 
 #. Description of the plugin
 #: tlloancy-behavioral-ultimate-finisher.php
-msgid ""
-"Invisible behavioral spam filter for comments and forms. No CAPTCHA, no "
-"cookies, no external service."
+msgid "Invisible behavioral spam filter for comments and forms. No CAPTCHA, no cookies, no external service."
 msgstr ""
 
 #. Author of the plugin
@@ -25,320 +23,379 @@ msgstr ""
 msgid "tlloancy"
 msgstr ""
 
-#: includes/class-tlbuf-frontend.php:76
+#: includes/class-tlbuf-frontend.php:78
 msgid "Leave this field empty"
 msgstr ""
 
-#: includes/class-tlbuf-guard.php:55
-msgid ""
-"Your submission looks automated and was not accepted. Please reload the page"
-" and try again."
+#. translators: 1: score, 2: list of signals.
+#: includes/class-tlbuf-guard.php:101
+msgid "Score %d"
 msgstr ""
 
-#: tlloancy-behavioral-ultimate-finisher.php
-#: includes/class-tlbuf-settings.php:109
-msgid "tlloancy Behavioral Ultimate Finisher"
+#. translators: 1: score, 2: list of signals.
+#: includes/class-tlbuf-guard.php:101
+#, php-format
+msgid "Score %1$d: %2$s"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:110
-msgid "Behavioral Ultimate Finisher"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:119
-msgid "Settings"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:125
-msgid "You are not allowed to do this."
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:161
-msgid "Passed"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:162
-msgid "Flagged (observe mode)"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:163
-msgid "Marked as spam"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:164
-msgid "Rejected"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:170
-msgid "Comment"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:171
-msgid "Registration"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:172
-msgid "Login"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:173 includes/class-tlbuf-settings.php:291
-msgid "Contact Form 7"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:179
-msgid "Honeypot"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:180
-msgid "No valid token"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:181
-msgid "Too fast"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:182
-msgid "No interaction"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:183
-msgid "Automation flag"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:184
-msgid "Headless window"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:185
-msgid "Synthetic events"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:206
-msgid "Last 30 days"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:219
-msgid "Recent submissions"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:221
-msgid "Nothing logged yet."
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:225
-msgid "Time"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:225
-msgid "Form"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:225
-msgid "Score"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:225
-msgid "Decision"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:225
-msgid "Signals"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:225
+#: includes/class-tlbuf-guard.php:105 includes/class-tlbuf-guard.php:116 includes/class-tlbuf-settings.php:298
 msgid "Behavior"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:248
-msgid "Clear log"
+#: includes/class-tlbuf-guard.php:132
+msgid "Your submission looks automated and was not accepted. Please reload the page and try again."
+msgstr ""
+
+#: includes/class-tlbuf-log.php:144
+msgid "Behavioral Ultimate Finisher token"
+msgstr ""
+
+#: includes/class-tlbuf-log.php:157
+msgid "Behavioral Ultimate Finisher receives tokens from visitors"
+msgstr ""
+
+#: includes/class-tlbuf-log.php:160
+msgid "Security"
+msgstr ""
+
+#: includes/class-tlbuf-log.php:163
+msgid "The token request works and recent submissions arrive with a token."
+msgstr ""
+
+#: includes/class-tlbuf-log.php:171
+msgid "Behavioral Ultimate Finisher cannot give out tokens"
+msgstr ""
+
+#: includes/class-tlbuf-log.php:172
+msgid "The REST route /wp-json/tlbuf/v1/token fails. Without a token every submission gets a higher score. Check that a security plugin or a firewall rule does not block the REST API for visitors."
+msgstr ""
+
+#: includes/class-tlbuf-log.php:185
+msgid "Most recent submissions have no token"
+msgstr ""
+
+#: includes/class-tlbuf-log.php:186
+msgid "More than half of the submissions of the last 7 days arrived without a valid token. That is normal on a site flooded by bots, but it can also mean a cache or optimization plugin removes the tracker script or the hidden fields. Check the log."
+msgstr ""
+
+#: tlloancy-behavioral-ultimate-finisher.php includes/class-tlbuf-settings.php:129 includes/class-tlbuf-settings.php:184
+msgid "tlloancy Behavioral Ultimate Finisher"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:130
+msgid "Behavioral Ultimate Finisher"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:165
+msgid "Signal weights"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:166
+msgid "Each axis is one signal. The ring around the helmet blends their colors, and the helmet frowns as the filter gets stricter."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:167
+msgid "Strictness"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:168
+msgid "%s of single signals and pairs of signals reach the flag score."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:169
+msgid "%s%%"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:170
+msgid "Observe mode: nothing is blocked."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:171
+msgid "Flag at %d"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:172
+msgid "Radar chart of the score of each signal."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:182
+msgid "This site filters spam with tlloancy Behavioral Ultimate Finisher. It sets no cookie, stores no IP address and sends nothing to a third-party service. For each protected submission it keeps the date, the form, a score, the decision and counters of mouse, keyboard, touch and scroll events (numbers only), and deletes them automatically."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:183
+msgid "When the content log is enabled, the text of submissions that were flagged or rejected (name and message of a comment, fields of a Contact Form 7 form, never a password) is also kept for the same period, to check that no real message was rejected by mistake."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:189
+msgid "Settings"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:195
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:231
+msgid "Passed this filter"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:232
+msgid "Flagged (observe mode)"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:233
+msgid "Marked as spam"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:234
+msgid "Rejected"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:240
+msgid "Comment"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:241
+msgid "Registration"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:242 includes/class-tlbuf-settings.php:368
+msgid "Login"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:243
+msgid "Lost password"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:244 includes/class-tlbuf-settings.php:367
+msgid "Contact Form 7"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:250
+msgid "Honeypot"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:251
+msgid "No valid token"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:252
+msgid "No counters"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:253
+msgid "Too fast"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:254
+msgid "No interaction"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:255
+msgid "Automation flag"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:256
+msgid "Headless window"
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:257
-msgid "Observe only: log scores, never block (useful to calibrate)"
+msgid "Synthetic events"
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:258
-msgid "Mark comments as spam, reject other forms"
+msgid "Token replayed"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:259
-msgid "Reject every flagged submission"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:266
-msgid "Log cleared."
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:275
-msgid "Mode"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:286
-msgid "Protected forms"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:289
-msgid "Comments (including WooCommerce reviews)"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:290
-msgid "User registration (WordPress and WooCommerce)"
+#: includes/class-tlbuf-settings.php:279
+msgid "Last 30 days"
 msgstr ""
 
 #: includes/class-tlbuf-settings.php:292
-msgid "Login (off by default: password managers can submit very fast)"
+msgid "Recent submissions"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:297
+#: includes/class-tlbuf-settings.php:294
+msgid "Nothing logged yet."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:298
+msgid "Time"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:298
+msgid "Form"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:298
+msgid "Score"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:298
+msgid "Decision"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:298
+msgid "Signals"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:298
+msgid "Content"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:322
+msgid "Clear log"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:331
+msgid "Observe only: log scores, never block (useful to calibrate)"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:332
+msgid "Mark comments as spam, reject other forms"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:333
+msgid "Reject every flagged submission"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:340
+msgid "Log cleared."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:351
+msgid "Mode"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:362
+msgid "Protected forms"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:365
+msgid "Comments (including WooCommerce reviews)"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:366
+msgid "User registration (WordPress and WooCommerce)"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:369
+msgid "Lost password (this is a separate page: ticking Login does not cover it)"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:370
+msgid "Locked out? Add define( 'TLBUF_DISABLED', true ); to wp-config.php to turn the plugin off."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:375
 msgid "Flag at score"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:297
-msgid ""
-"A submission is flagged when its total score reaches this value (maximum "
-"100)."
+#: includes/class-tlbuf-settings.php:375
+msgid "A submission is flagged when its total score reaches this value. The log shows the real sum, which can go over 100."
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:298
+#: includes/class-tlbuf-settings.php:376
 msgid "Minimum fill time (seconds)"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:298
-msgid ""
-"Submissions sent faster than this after the form was loaded get the \"fast\""
-" score."
+#: includes/class-tlbuf-settings.php:376
+msgid "Submissions sent faster than this after the form was loaded get the \"fast\" score."
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:299
+#: includes/class-tlbuf-settings.php:377
 msgid "Score: honeypot filled"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:300
+#: includes/class-tlbuf-settings.php:378
 msgid "Score: no valid token"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:300
-msgid ""
-"Direct POST without JavaScript, or a forged or expired token. On its own it "
-"stays below the threshold, so a visitor whose token request was blocked but "
-"whose script ran still passes."
+#: includes/class-tlbuf-settings.php:378
+msgid "Direct POST without JavaScript, or a forged or expired token. On its own it stays below the threshold, so a visitor whose token request was blocked but whose script ran still passes."
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:301
+#: includes/class-tlbuf-settings.php:379
+msgid "Score: no behavior counters"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:379
+msgid "No behavior counters at all: the script did not run, or the form was posted directly. Together with a missing token it reaches the default threshold, so raw bots are rejected. Visitors with JavaScript disabled are rejected too: lower this score if your audience needs it."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:380
 msgid "Score: submitted too fast"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:302
+#: includes/class-tlbuf-settings.php:381
 msgid "Score: no human interaction"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:302
-msgid ""
-"No mouse, keyboard, touch, scroll or focus event before the submission."
+#: includes/class-tlbuf-settings.php:381
+msgid "No mouse, keyboard, touch, scroll or focus event before the submission."
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:303
+#: includes/class-tlbuf-settings.php:382
 msgid "Score: automation flag"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:303
-msgid ""
-"The browser reports navigator.webdriver. Easy to hide, so never rely on it "
-"alone."
+#: includes/class-tlbuf-settings.php:382
+msgid "The browser reports navigator.webdriver. Easy to hide, so never rely on it alone."
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:304
+#: includes/class-tlbuf-settings.php:383
 msgid "Score: headless window"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:304
-msgid ""
-"The browser window reports a size of 0 x 0, typical of headless browsers. "
-"Some embedded browsers do the same, so keep it below the threshold."
+#: includes/class-tlbuf-settings.php:383
+msgid "The browser window reports a size of 0 x 0, typical of headless browsers. Some embedded browsers do the same, so keep it below the threshold."
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:305
+#: includes/class-tlbuf-settings.php:384
 msgid "Score: synthetic events"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:305
-msgid ""
-"Ten or more keystrokes or clicks fired by a script instead of the browser, "
-"which is how simple bots simulate typing. Password managers only fire a few."
+#: includes/class-tlbuf-settings.php:384
+msgid "Ten or more keystrokes or clicks fired by a script instead of the browser, which is how simple bots simulate typing. Password managers only fire a few."
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:308
+#: includes/class-tlbuf-settings.php:385
+msgid "Score: token replayed"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:385
+msgid "The same token came with more than 5 submissions: a bot that fetched one token and reuses it."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:388
 msgid "Log"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:309
+#: includes/class-tlbuf-settings.php:389
 msgid "Keep a log of scores (no IP address, no personal data)"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:311
+#: includes/class-tlbuf-settings.php:392
+msgid "Content log"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:394
+msgid "Also keep the text of flagged or rejected comments and Contact Form 7 messages"
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:395
+msgid "Off by default. It is personal data: mention it in your privacy policy (suggested text is available in Settings > Privacy). Passwords, login, lost password and registration are never kept; fields are cut short; the content follows the retention period below."
+msgstr ""
+
+#: includes/class-tlbuf-settings.php:398
 msgid "Keep log for (days)"
 msgstr ""
 
-#: includes/class-tlbuf-settings.php:318
+#: includes/class-tlbuf-settings.php:405
 msgid "Using it with another anti-spam plugin"
 msgstr ""
 
 #. translators: 1: PHP function call, 2: filter name.
-#: includes/class-tlbuf-settings.php:323
+#: includes/class-tlbuf-settings.php:410
 #, php-format
-msgid ""
-"From your own code, call %1$s to get the score, the signals and the flagged "
-"status of the current submission. To adjust the score, use the %2$s filter."
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:183
-msgid "No counters"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:304
-msgid "Score: no behavior counters"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:304
-msgid ""
-"No behavior counters at all: the script did not run, or the form was posted "
-"directly. Together with a missing token it reaches the default threshold, so"
-" raw bots are rejected. Visitors with JavaScript disabled are rejected too: "
-"lower this score if your audience needs it."
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:150
-msgid "Signal weights"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:150
-msgid ""
-"Each axis is one signal. The ring around the helmet blends their colors, and"
-" the helmet frowns as the filter gets stricter."
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:150
-msgid "Strictness"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:150
-#, php-format
-msgid "%s of single signals and pairs of signals reach the flag score."
-msgstr ""
-
-#. Percentage sign after a number. Keep %s and %%.
-#: includes/class-tlbuf-settings.php:150
-msgid "%s%%"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:150
-msgid "Observe mode: nothing is blocked."
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:150
-#, php-format
-msgid "Flag at %d"
-msgstr ""
-
-#: includes/class-tlbuf-settings.php:150
-msgid "Radar chart of the score of each signal."
+msgid "From your own code, call %1$s to get the score, the signals and the flagged status of the current submission. To adjust the score, use the %2$s filter."
 msgstr ""

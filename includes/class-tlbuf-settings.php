@@ -30,6 +30,7 @@ class TLBUF_Settings {
 		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_admin' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register' ) );
+		add_action( 'admin_init', array( __CLASS__, 'privacy_policy' ) );
 		add_action( 'admin_post_tlbuf_clear_log', array( __CLASS__, 'handle_clear_log' ) );
 		add_action( 'update_option_' . self::OPTION, array( __CLASS__, 'reset_cache' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( TLBUF_FILE ), array( __CLASS__, 'action_links' ) );
@@ -48,11 +49,14 @@ class TLBUF_Settings {
 			'w_webdriver'      => 30,
 			'w_headless'       => 30,
 			'w_synthetic'      => 40,
+			'w_replay'         => 30,
 			'ctx_comments'     => 1,
 			'ctx_register'     => 1,
-			'ctx_login'        => 0,
+			'ctx_login'        => 1,
+			'ctx_lostpassword' => 1,
 			'ctx_cf7'          => 1,
 			'log_enabled'      => 1,
+			'log_content'      => 0,
 			'log_days'         => 30,
 		);
 	}
@@ -60,7 +64,12 @@ class TLBUF_Settings {
 	public static function get( $key ) {
 		if ( null === self::$cache ) {
 			$saved       = get_option( self::OPTION, array() );
-			self::$cache = wp_parse_args( is_array( $saved ) ? $saved : array(), self::defaults() );
+			$saved       = is_array( $saved ) ? $saved : array();
+			self::$cache = wp_parse_args( $saved, self::defaults() );
+			// Sites that already saved their settings keep today's behavior: the lost password form is protected only on new installs.
+			if ( ! empty( $saved ) && ! isset( $saved['ctx_lostpassword'] ) ) {
+				self::$cache['ctx_lostpassword'] = 0;
+			}
 		}
 		return isset( self::$cache[ $key ] ) ? self::$cache[ $key ] : null;
 	}
@@ -88,6 +97,7 @@ class TLBUF_Settings {
 			'w_webdriver'      => array( 0, 100 ),
 			'w_headless'       => array( 0, 100 ),
 			'w_synthetic'      => array( 0, 100 ),
+			'w_replay'         => array( 0, 100 ),
 			'log_days'         => array( 1, 365 ),
 		);
 		foreach ( $ranges as $key => $range ) {
@@ -95,7 +105,7 @@ class TLBUF_Settings {
 			$out[ $key ] = max( $range[0], min( $range[1], $value ) );
 		}
 
-		foreach ( array( 'ctx_comments', 'ctx_register', 'ctx_login', 'ctx_cf7', 'log_enabled' ) as $key ) {
+		foreach ( array( 'ctx_comments', 'ctx_register', 'ctx_login', 'ctx_lostpassword', 'ctx_cf7', 'log_enabled', 'log_content' ) as $key ) {
 			$out[ $key ] = empty( $input[ $key ] ) ? 0 : 1;
 		}
 
@@ -165,6 +175,15 @@ class TLBUF_Settings {
 		);
 	}
 
+	public static function privacy_policy() {
+		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
+			return;
+		}
+		$text  = '<p>' . esc_html__( 'This site filters spam with tlloancy Behavioral Ultimate Finisher. It sets no cookie, stores no IP address and sends nothing to a third-party service. For each protected submission it keeps the date, the form, a score, the decision and counters of mouse, keyboard, touch and scroll events (numbers only), and deletes them automatically.', 'tlloancy-behavioral-ultimate-finisher' ) . '</p>';
+		$text .= '<p>' . esc_html__( 'When the content log is enabled, the text of submissions that were flagged or rejected (name and message of a comment, fields of a Contact Form 7 form, never a password) is also kept for the same period, to check that no real message was rejected by mistake.', 'tlloancy-behavioral-ultimate-finisher' ) . '</p>';
+		wp_add_privacy_policy_content( __( 'tlloancy Behavioral Ultimate Finisher', 'tlloancy-behavioral-ultimate-finisher' ), wp_kses_post( $text ) );
+	}
+
 	public static function action_links( $links ) {
 		$url = admin_url( 'options-general.php?page=' . self::PAGE );
 		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'tlloancy-behavioral-ultimate-finisher' ) . '</a>' );
@@ -209,7 +228,7 @@ class TLBUF_Settings {
 
 	private static function decision_labels() {
 		return array(
-			'pass'     => __( 'Passed', 'tlloancy-behavioral-ultimate-finisher' ),
+			'pass'     => __( 'Passed this filter', 'tlloancy-behavioral-ultimate-finisher' ),
 			'observed' => __( 'Flagged (observe mode)', 'tlloancy-behavioral-ultimate-finisher' ),
 			'spam'     => __( 'Marked as spam', 'tlloancy-behavioral-ultimate-finisher' ),
 			'blocked'  => __( 'Rejected', 'tlloancy-behavioral-ultimate-finisher' ),
@@ -221,6 +240,7 @@ class TLBUF_Settings {
 			'comment'  => __( 'Comment', 'tlloancy-behavioral-ultimate-finisher' ),
 			'register' => __( 'Registration', 'tlloancy-behavioral-ultimate-finisher' ),
 			'login'    => __( 'Login', 'tlloancy-behavioral-ultimate-finisher' ),
+			'lostpassword' => __( 'Lost password', 'tlloancy-behavioral-ultimate-finisher' ),
 			'cf7'      => __( 'Contact Form 7', 'tlloancy-behavioral-ultimate-finisher' ),
 		);
 	}
@@ -235,10 +255,11 @@ class TLBUF_Settings {
 			'webdriver'      => __( 'Automation flag', 'tlloancy-behavioral-ultimate-finisher' ),
 			'headless'       => __( 'Headless window', 'tlloancy-behavioral-ultimate-finisher' ),
 			'synthetic'      => __( 'Synthetic events', 'tlloancy-behavioral-ultimate-finisher' ),
+			'replay'         => __( 'Token replayed', 'tlloancy-behavioral-ultimate-finisher' ),
 		);
 	}
 
-	private static function format_signals( $raw ) {
+	public static function format_signals( $raw ) {
 		$labels = self::signal_labels();
 		$out    = array();
 		foreach ( explode( ',', (string) $raw ) as $pair ) {
@@ -274,7 +295,7 @@ class TLBUF_Settings {
 			return;
 		}
 		echo '<table class="widefat striped"><thead><tr>';
-		foreach ( array( __( 'Time', 'tlloancy-behavioral-ultimate-finisher' ), __( 'Form', 'tlloancy-behavioral-ultimate-finisher' ), __( 'Score', 'tlloancy-behavioral-ultimate-finisher' ), __( 'Decision', 'tlloancy-behavioral-ultimate-finisher' ), __( 'Signals', 'tlloancy-behavioral-ultimate-finisher' ), __( 'Behavior', 'tlloancy-behavioral-ultimate-finisher' ) ) as $head ) {
+		foreach ( array( __( 'Time', 'tlloancy-behavioral-ultimate-finisher' ), __( 'Form', 'tlloancy-behavioral-ultimate-finisher' ), __( 'Score', 'tlloancy-behavioral-ultimate-finisher' ), __( 'Decision', 'tlloancy-behavioral-ultimate-finisher' ), __( 'Signals', 'tlloancy-behavioral-ultimate-finisher' ), __( 'Behavior', 'tlloancy-behavioral-ultimate-finisher' ), __( 'Content', 'tlloancy-behavioral-ultimate-finisher' ) ) as $head ) {
 			echo '<th>' . esc_html( $head ) . '</th>';
 		}
 		echo '</tr></thead><tbody>';
@@ -284,13 +305,14 @@ class TLBUF_Settings {
 		foreach ( $rows as $row ) {
 			$behavior_html = '' !== $row->behavior ? '<code>' . esc_html( $row->behavior ) . '</code>' : '';
 			printf(
-				'<tr><td>%1$s</td><td>%2$s</td><td>%3$d</td><td>%4$s</td><td>%5$s</td><td>%6$s</td></tr>',
+				'<tr><td>%1$s</td><td>%2$s</td><td>%3$d</td><td>%4$s</td><td>%5$s</td><td>%6$s</td><td>%7$s</td></tr>',
 				esc_html( get_date_from_gmt( $row->created_at, $date_format ) ),
 				esc_html( isset( $contexts[ $row->context ] ) ? $contexts[ $row->context ] : $row->context ),
 				(int) $row->score,
 				esc_html( isset( $decisions[ $row->decision ] ) ? $decisions[ $row->decision ] : $row->decision ),
 				esc_html( self::format_signals( $row->signals ) ),
-				wp_kses( $behavior_html, array( 'code' => array() ) )
+				wp_kses( $behavior_html, array( 'code' => array() ) ),
+				wp_kses( ! empty( $row->content ) ? '<small>' . esc_html( $row->content ) . '</small>' : '', array( 'small' => array() ) )
 			);
 		}
 		echo '</tbody></table>';
@@ -343,12 +365,14 @@ class TLBUF_Settings {
 							self::checkbox( 'ctx_comments', __( 'Comments (including WooCommerce reviews)', 'tlloancy-behavioral-ultimate-finisher' ) );
 							self::checkbox( 'ctx_register', __( 'User registration (WordPress and WooCommerce)', 'tlloancy-behavioral-ultimate-finisher' ) );
 							self::checkbox( 'ctx_cf7', __( 'Contact Form 7', 'tlloancy-behavioral-ultimate-finisher' ) );
-							self::checkbox( 'ctx_login', __( 'Login (off by default: password managers can submit very fast)', 'tlloancy-behavioral-ultimate-finisher' ) );
+							self::checkbox( 'ctx_login', __( 'Login', 'tlloancy-behavioral-ultimate-finisher' ) );
+							self::checkbox( 'ctx_lostpassword', __( 'Lost password (this is a separate page: ticking Login does not cover it)', 'tlloancy-behavioral-ultimate-finisher' ) );
+							echo '<p class="description">' . esc_html__( 'Locked out? Add define( \'TLBUF_DISABLED\', true ); to wp-config.php to turn the plugin off.', 'tlloancy-behavioral-ultimate-finisher' ) . '</p>';
 							?>
 						</td>
 					</tr>
 					<?php
-					self::number_row( 'threshold', __( 'Flag at score', 'tlloancy-behavioral-ultimate-finisher' ), 1, 100, __( 'A submission is flagged when its total score reaches this value (maximum 100).', 'tlloancy-behavioral-ultimate-finisher' ) );
+					self::number_row( 'threshold', __( 'Flag at score', 'tlloancy-behavioral-ultimate-finisher' ), 1, 100, __( 'A submission is flagged when its total score reaches this value. The log shows the real sum, which can go over 100.', 'tlloancy-behavioral-ultimate-finisher' ) );
 					self::number_row( 'min_seconds', __( 'Minimum fill time (seconds)', 'tlloancy-behavioral-ultimate-finisher' ), 1, 60, __( 'Submissions sent faster than this after the form was loaded get the "fast" score.', 'tlloancy-behavioral-ultimate-finisher' ) );
 					self::number_row( 'w_honeypot', __( 'Score: honeypot filled', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100 );
 					self::number_row( 'w_no_token', __( 'Score: no valid token', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100, __( 'Direct POST without JavaScript, or a forged or expired token. On its own it stays below the threshold, so a visitor whose token request was blocked but whose script ran still passes.', 'tlloancy-behavioral-ultimate-finisher' ) );
@@ -358,10 +382,18 @@ class TLBUF_Settings {
 					self::number_row( 'w_webdriver', __( 'Score: automation flag', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100, __( 'The browser reports navigator.webdriver. Easy to hide, so never rely on it alone.', 'tlloancy-behavioral-ultimate-finisher' ) );
 					self::number_row( 'w_headless', __( 'Score: headless window', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100, __( 'The browser window reports a size of 0 x 0, typical of headless browsers. Some embedded browsers do the same, so keep it below the threshold.', 'tlloancy-behavioral-ultimate-finisher' ) );
 					self::number_row( 'w_synthetic', __( 'Score: synthetic events', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100, __( 'Ten or more keystrokes or clicks fired by a script instead of the browser, which is how simple bots simulate typing. Password managers only fire a few.', 'tlloancy-behavioral-ultimate-finisher' ) );
+					self::number_row( 'w_replay', __( 'Score: token replayed', 'tlloancy-behavioral-ultimate-finisher' ), 0, 100, __( 'The same token came with more than 5 submissions: a bot that fetched one token and reuses it.', 'tlloancy-behavioral-ultimate-finisher' ) );
 					?>
 					<tr>
 						<th scope="row"><?php esc_html_e( 'Log', 'tlloancy-behavioral-ultimate-finisher' ); ?></th>
 						<td><?php self::checkbox( 'log_enabled', __( 'Keep a log of scores (no IP address, no personal data)', 'tlloancy-behavioral-ultimate-finisher' ) ); ?></td>
+					</tr>
+					<tr>
+						<th scope="row"><?php esc_html_e( 'Content log', 'tlloancy-behavioral-ultimate-finisher' ); ?></th>
+						<td>
+							<?php self::checkbox( 'log_content', __( 'Also keep the text of flagged or rejected comments and Contact Form 7 messages', 'tlloancy-behavioral-ultimate-finisher' ) ); ?>
+							<p class="description"><?php esc_html_e( 'Off by default. It is personal data: mention it in your privacy policy (suggested text is available in Settings > Privacy). Passwords, login, lost password and registration are never kept; fields are cut short; the content follows the retention period below.', 'tlloancy-behavioral-ultimate-finisher' ); ?></p>
+						</td>
 					</tr>
 					<?php self::number_row( 'log_days', __( 'Keep log for (days)', 'tlloancy-behavioral-ultimate-finisher' ), 1, 365 ); ?>
 				</table>
