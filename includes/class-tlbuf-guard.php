@@ -44,6 +44,18 @@ class TLBUF_Guard {
 			return $done[ $context ];
 		}
 
+		/**
+		 * Filter whether a form is checked at all. Return false to let a request through unscored,
+		 * e.g. a login sent by an app or an AJAX form that cannot carry the tracker.
+		 *
+		 * @param bool   $check   True by default.
+		 * @param string $context Form label: comment, register, login, lostpassword, cf7.
+		 */
+		if ( ! apply_filters( 'tlbuf_should_check', true, $context ) ) {
+			$done[ $context ] = 'pass';
+			return 'pass';
+		}
+
 		$result = TLBUF_Scorer::evaluate( $context );
 		$mode   = TLBUF_Settings::get( 'mode' );
 

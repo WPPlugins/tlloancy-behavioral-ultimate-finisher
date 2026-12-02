@@ -75,11 +75,26 @@ class TLBUF_Log {
 		}
 		global $wpdb;
 
+		// A bot flood must not grow the table without limit between two purges: cap the rows written per hour.
+		$bucket = 'tlbuf_lr_' . gmdate( 'YmdH' );
+		$count  = (int) get_transient( $bucket );
+		/**
+		 * Filter how many log rows may be written per hour (decisions are applied either way).
+		 *
+		 * @param int $max Default 600.
+		 */
+		if ( $count >= (int) apply_filters( 'tlbuf_log_rate_max', 600 ) ) {
+			return;
+		}
+		set_transient( $bucket, $count + 1, 2 * HOUR_IN_SECONDS );
+
 		$parts = array();
 		foreach ( $signals as $id => $weight ) {
 			$parts[] = $id . ':' . (int) $weight;
 		}
 
+		// The table may not exist yet on a site of a network (created on the first admin visit): never print a DB error on the public site.
+		$suppress = $wpdb->suppress_errors( true );
 		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
 			self::table(),
 			array(
@@ -93,6 +108,7 @@ class TLBUF_Log {
 			),
 			array( '%s', '%s', '%d', '%s', '%s', '%s', '%s' )
 		);
+		$wpdb->suppress_errors( $suppress );
 	}
 
 	/**

@@ -2,9 +2,9 @@
 Contributors: tlloancy
 Tags: anti-spam, spam, honeypot, bot-protection, comments
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -116,6 +116,12 @@ No.
 4. The helmet reacts to your settings: teal with its crest raised when calm, amber with the crest lowered, red with the crest flat like a cross when strict.
 
 == Changelog ==
+
+= 1.2.1 =
+* New: `tlbuf_should_check` filter, to let a form through unscored (an app login, an AJAX form that cannot carry the tracker).
+* Fix: the tracker no longer adds its fields to a form that posts to another site (payment pages, newsletter embeds).
+* Fix: log writes are capped per hour (filter `tlbuf_log_rate_max`), so a bot flood cannot grow the table between two daily purges; a missing log table on a network site no longer prints a database error to visitors.
+* Fix: uninstall cleans every site of a network and the log-rate counters.
 
 = 1.2.0 =
 * New: lost password form protection (separate setting).

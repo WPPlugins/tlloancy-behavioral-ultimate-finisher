@@ -23,8 +23,17 @@
 		bump( event.isTrusted ? key : 'u' );
 	}
 
+	function sameOrigin( form ) {
+		try {
+			return new URL( form.action, window.location.href ).origin === window.location.origin;
+		} catch ( e ) {
+			return false;
+		}
+	}
+
+	// Only POST forms of this site: nothing is added to a form that sends its data elsewhere (payment, newsletter embeds).
 	function isPostForm( form ) {
-		return form && 'FORM' === form.tagName && 'post' === String( form.getAttribute( 'method' ) || '' ).toLowerCase();
+		return form && 'FORM' === form.tagName && 'post' === String( form.getAttribute( 'method' ) || '' ).toLowerCase() && sameOrigin( form );
 	}
 
 	function fetchToken() {
